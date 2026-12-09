@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注音打字練習系統</title>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M0ZYTFFDN1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-M0ZYTFFDN1');
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>注音打字練習系統</h1>
+            <p>透過鍵盤練習，提升注音輸入速度！</p>
+        </header>
+
+        <section class="settings">
+            <div class="difficulty-setting">
+                <label for="difficulty">選擇練習難度：</label>
+                <select id="difficulty">
+                    <option value="beginner">初級</option>
+                    <option value="intermediate">中級</option>
+                    <option value="advanced">上級</option>
+                </select>
+            </div>
+
+            <div class="display-settings">
+                <label>
+                    <input type="checkbox" id="show-keyboard" checked>
+                    顯示注音鍵盤
+                </label>
+                <label>
+                    <input type="checkbox" id="show-answer" checked>
+                    顯示正確注音
+                </label>
+            </div>
+        </section>
+
+        <section class="game-area">
+            <div class="progress">
+                <span id="question-number">尚未開始</span>
+                <span id="score">答對：0</span>
+            </div>
+
+            <div class="question-box">
+                <p class="question-label">請輸入以下文字的注音：</p>
+                <h2 id="question">準備開始練習</h2>
+                <p id="answer" class="answer"></p>
+            </div>
+
+            <div class="typing-box">
+                <p class="typing-label">目前輸入：</p>
+                <div id="typed-text">等待輸入...</div>
+            </div>
+
+            <p id="result-message" aria-live="polite"></p>
+
+            <div class="buttons">
+                <button id="start-button">開始練習</button>
+                <button id="restart-button">重新開始</button>
+                <button id="reset-button">重設練習</button>
+            </div>
+        </section>
+
+        <section id="keyboard-section">
+            <h2>大千注音鍵盤</h2>
+            <div id="keyboard"></div>
+        </section>
+
+        <section id="complete-screen" class="hidden">
+            <h2>練習完成！</h2>
+            <p id="final-result"></p>
+            <button id="again-button">再練習一次</button>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
